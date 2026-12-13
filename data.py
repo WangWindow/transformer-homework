@@ -27,8 +27,8 @@ def prepare_data(path: Path, vocab_size: int) -> tuple[ByteBPE, torch.Tensor, to
     返回实际 tokenizer 和两个一维 CPU torch.long 张量。保留所有空白。
     """
     
-    # 切分数据
-    text = path.read_text(encoding="utf-8")
+    # 按字节读取再解码，避免文本模式把 \r\n / \r 归一化为 \n，保证无损往返
+    text = path.read_bytes().decode("utf-8")
     train_text, val_text = split_text(text)
 
     # tokenizer
